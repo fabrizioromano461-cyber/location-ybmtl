@@ -80,13 +80,16 @@ router.post('/lien', service.memeOrigine, (req, res) => {
   if (r.erreur) return erreur(r.erreur);
 
   const lien = lienPrive.creerHmac(r.loc, auj);
+  // Langue de la page du client : français (défaut) ou anglais (?lang=en ; le contrat signé reste la version française officielle).
+  const langue = txt(body.langue) === 'en' ? 'en' : 'fr';
   const calc = calculerLocation(r.loc.departDate, r.loc.retourDate, r.loc.tarifCents, r.loc.mode);
   // Les clients reçoivent toujours l'adresse officielle du site (jamais l'adresse Render).
   const hote = req.get('host') || '';
   const base = /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(hote) ? 'http://' + hote : 'https://locationybmtl.ca';
   res.set('Cache-Control', 'no-store');
   res.json({
-    url: `${base}/contrat/${lien.token}`,
+    url: `${base}/contrat/${lien.token}` + (langue === 'en' ? '?lang=en' : ''),
+    lang: langue,
     expire: lien.expire,
     resume: [
       ['Voiture', `${v.make} ${v.model} (${v.year})`],
@@ -96,6 +99,7 @@ router.post('/lien', service.memeOrigine, (req, res) => {
       ['Total', `${argent(calc.total)} (taxes incluses)`],
       ['Dépôt', `${argent(r.loc.depotCents)} (non taxé)`],
       ...(r.loc.note ? [['Note', r.loc.note]] : []),
+      ...(langue === 'en' ? [['Langue', 'anglais (page et courriel du client en anglais ; contrat signé en français)']] : []),
     ],
   });
 });
