@@ -10,16 +10,16 @@
 
     <div class="contract-section">
       <h2>Rental agreement</h2>
-      <p>View and download our complete rental agreement. It is available in <strong>three languages</strong>.</p>
+      <p>View and download our rental agreement: <strong>3 pages, 13 articles</strong>, fee schedule included. It is available in <strong>three languages</strong>.</p>
       <div class="doc-grid">
         <a class="doc-card" href="/docs/Vehicle-Rental-Agreement-YBMTL-EN.pdf" download>
           <span class="doc-flag">🇬🇧</span>
           <span class="doc-text"><strong>English</strong><small>Courtesy translation · PDF</small></span>
           <span class="doc-dl">Download&nbsp;→</span>
         </a>
-        <a class="doc-card" href="/docs/Contrat-Location-YBMTL-FR-avec-Annexe-A.pdf" download>
+        <a class="doc-card" href="/docs/Contrat-Location-YBMTL-FR.pdf" download>
           <span class="doc-flag">🇫🇷</span>
-          <span class="doc-text"><strong>Français</strong><small>Official version · agreement + Annex A · PDF</small></span>
+          <span class="doc-text"><strong>Français</strong><small>Official version · PDF</small></span>
           <span class="doc-dl">Télécharger&nbsp;→</span>
         </a>
         <a class="doc-card" href="/docs/Contrato-de-Alquiler-YBMTL-ES.pdf" download>
@@ -28,38 +28,28 @@
           <span class="doc-dl">Descargar&nbsp;→</span>
         </a>
       </div>
-      <p class="muted small">Agreement (4 pages) + Annex A (3 pages) · PDF · The French version is the official version; the English and Spanish versions are courtesy translations, annex included.</p>
+      <p class="muted small">3 pages · PDF · The French version is the official version; the English and Spanish versions are courtesy translations.</p>
     </div>
 
+<%
+  // Fee schedule: the same as article 10 of the agreement (lib/contrat-texte.js, English courtesy translation).
+  const art10 = contrat.en.articles.find(function (a) { return a.blocs.some(function (b) { return b.table; }); });
+  // « 150 $ » reste sur une seule ligne (espace insécable entre le montant et le symbole).
+  function nb(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/(\d) ([$%])/g, '$1&nbsp;$2'); }
+  const noteFrais = art10.blocs.filter(function (b) { return b.p; }).map(function (b) { return b.p.replace(/\*\*/g, ''); }).join(' ');
+%>
     <div class="contract-section" id="fees">
-      <h2>Annex A: fee schedule and additional terms</h2>
-      <p>Every possible fee is written down in advance. Annex A is an integral part of the agreement: cancellation, deposit refund, accident or breakdown, use of the vehicle, additional driver, and more. The table below is a courtesy summary in English; the French Annex A is the official version.</p>
+      <h2>Fee schedule (article 10 of the agreement)</h2>
+      <p>Every possible fee is written down in advance in the agreement: late return, cleaning, fuel, lost key, tolls, late cancellation, and more. The table below is a courtesy translation; the French agreement is the official version.</p>
       <div class="table-scroll">
         <table class="frais-table">
-          <thead><tr><% annexe.tableEn.entetes.forEach(function (h) { %><th scope="col"><%= h %></th><% }); %></tr></thead>
+          <thead><tr><% contrat.en.tableFrais.entetes.forEach(function (h) { %><th scope="col"><%= h %></th><% }); %></tr></thead>
           <tbody>
-            <% annexe.tableEn.lignes.forEach(function (l) { %><tr><% l.forEach(function (c) { %><td><%= c %></td><% }); %></tr><% }); %>
+            <% contrat.en.tableFrais.lignes.forEach(function (l) { %><tr><% l.forEach(function (c) { %><td><%- nb(c) %></td><% }); %></tr><% }); %>
           </tbody>
         </table>
       </div>
-      <p class="muted small">These fees may be deducted from the security deposit. Taxes are added where they apply.</p>
-      <div class="doc-grid">
-        <a class="doc-card" href="/docs/Annex-A-Additional-Terms-YBMTL-EN.pdf" download>
-          <span class="doc-flag">🇬🇧</span>
-          <span class="doc-text"><strong>Annex A</strong><small>Courtesy translation · PDF</small></span>
-          <span class="doc-dl">Download&nbsp;→</span>
-        </a>
-        <a class="doc-card" href="/docs/Annexe-A-Conditions-Complementaires-YBMTL-FR.pdf" download>
-          <span class="doc-flag">🇫🇷</span>
-          <span class="doc-text"><strong>Annexe A</strong><small>Official version (French) · PDF</small></span>
-          <span class="doc-dl">Télécharger&nbsp;→</span>
-        </a>
-        <a class="doc-card" href="/docs/Anexo-A-Condiciones-Complementarias-YBMTL-ES.pdf" download>
-          <span class="doc-flag">🇪🇸</span>
-          <span class="doc-text"><strong>Anexo A</strong><small>Courtesy translation (Spanish) · PDF</small></span>
-          <span class="doc-dl">Descargar&nbsp;→</span>
-        </a>
-      </div>
+      <p class="muted small"><%- nb(noteFrais) %></p>
     </div>
 
     <div class="contract-section">
