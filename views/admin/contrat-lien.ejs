@@ -68,6 +68,13 @@
         <textarea name="note" id="note" rows="2" maxlength="200" placeholder="Ex. : prix spécial pour 3 jours ; siège d'enfant inclus"></textarea>
       </label>
       <p class="muted small c-compte"><span id="noteCompte">0</span>/200 · écrite sur le contrat, le client la voit avant de signer</p>
+      <label><span class="c-lab">Langue de la page du client</span>
+        <select name="langue" id="langue">
+          <option value="fr" selected>Français</option>
+          <option value="en">Anglais (English)</option>
+        </select>
+      </label>
+      <p class="muted small">En anglais : le client lit la traduction anglaise et reçoit son courriel en anglais. Le contrat signé reste la version française officielle (tu le reçois en français, comme d'habitude). Le client peut aussi changer de langue lui-même sur sa page.</p>
     </section>
 
     <p class="c-erreur" id="lienErreur" role="alert" hidden></p>
