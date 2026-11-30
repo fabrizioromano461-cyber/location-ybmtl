@@ -7,6 +7,9 @@
   'use strict';
   const $ = (id) => document.getElementById(id);
   if (!$('fichierRecto') || !$('fichierVerso')) return;
+  // Page en anglais (/contrat/<lien>?lang=en) : messages en anglais.
+  const EN = /^en/i.test(document.documentElement.lang || '');
+  const tr = (fr, en) => (EN ? en : fr);
 
   const LONG_MAX = 1600;
   const LONG_MIN = 700;
@@ -28,7 +31,7 @@
     if (p) img.src = p.url; else img.removeAttribute('src');
     img.hidden = !p;
     $('vide' + MAJ[cote]).hidden = !!p;
-    $('texteBtn' + MAJ[cote]).textContent = p ? 'Reprendre la photo' : 'Prendre ou choisir la photo';
+    $('texteBtn' + MAJ[cote]).textContent = p ? tr('Reprendre la photo', 'Retake the photo') : tr('Prendre ou choisir la photo', 'Take or choose the photo');
   }
 
   function chargerImage(fichier) {
@@ -83,15 +86,16 @@
   }
 
   const MESSAGES = {
-    petite: 'Photo trop petite pour lire le permis. Rapprochez-vous du permis et reprenez-la.',
-    lourde: 'Photo trop lourde. Reprenez-la.',
-    format: "Ce fichier n'est pas une photo (JPG ou PNG). Reprenez la photo.",
+    petite: tr('Photo trop petite pour lire le permis. Rapprochez-vous du permis et reprenez-la.', 'Photo too small to read the licence. Move closer to the licence and retake it.'),
+    lourde: tr('Photo trop lourde. Reprenez-la.', 'Photo too heavy. Please retake it.'),
+    format: tr("Ce fichier n'est pas une photo (JPG ou PNG). Reprenez la photo.", 'This file is not a photo (JPG or PNG). Please retake the photo.'),
   };
+  const CONSERVEE = tr(' La photo précédente est conservée.', ' The previous photo is kept.');
   async function choisir(cote, entree) {
     const fichier = entree.files && entree.files[0];
     if (!fichier) return;
     document.dispatchEvent(new Event('permis-photo')); // la page efface son message d'erreur
-    etat(cote, 'Préparation de la photo…');
+    etat(cote, tr('Préparation de la photo…', 'Preparing the photo…'));
     enCours++;
     try {
       if (!/^image\//.test(fichier.type) && !/\.(jpe?g|png|webp|heic|heif)$/i.test(fichier.name || '')) throw new Error('format');
@@ -99,16 +103,17 @@
       const empreinte = await empreinteDe(blob);
       const autre = photos[AUTRE[cote]];
       if (autre && autre.empreinte === empreinte) {
-        etat(cote, "C'est la même photo que l'autre côté du permis. Photographiez l'autre côté." + (photos[cote] ? ' La photo précédente est conservée.' : ''), true);
+        etat(cote, tr("C'est la même photo que l'autre côté du permis. Photographiez l'autre côté.", 'This is the same photo as the other side of the licence. Take a photo of the other side.') + (photos[cote] ? CONSERVEE : ''), true);
         return;
       }
       if (photos[cote]) URL.revokeObjectURL(photos[cote].url);
       photos[cote] = { blob, url: URL.createObjectURL(blob), empreinte };
       montrer(cote);
-      etat(cote, 'Photo prête (' + Math.max(1, Math.round(blob.size / 1024)) + ' Ko). Vérifiez qu\'elle est bien lisible.');
+      const ko = Math.max(1, Math.round(blob.size / 1024));
+      etat(cote, tr('Photo prête (' + ko + ' Ko). Vérifiez qu\'elle est bien lisible.', 'Photo ready (' + ko + ' KB). Check that it is easy to read.'));
     } catch (e) {
-      const msg = MESSAGES[e && e.message] || 'Impossible de lire cette photo. Reprenez-la (format JPG ou PNG).';
-      etat(cote, msg + (photos[cote] ? ' La photo précédente est conservée.' : ''), true);
+      const msg = MESSAGES[e && e.message] || tr('Impossible de lire cette photo. Reprenez-la (format JPG ou PNG).', "This photo can't be read. Please retake it (JPG or PNG format).");
+      etat(cote, msg + (photos[cote] ? CONSERVEE : ''), true);
     } finally {
       enCours--;
       entree.value = ''; // permet de rechoisir le même fichier

@@ -132,6 +132,7 @@
   }
 
   let messageClient = '';
+  let titrePartage = 'Contrat de location YBMTL';
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     erreur('');
@@ -176,7 +177,10 @@
     $('lienUrl').value = data.url;
     $('btnOuvrir').href = data.url;
     $('lienExpire').textContent = 'Valide jusqu’au ' + dateFr(data.expire) + '.';
-    messageClient = 'Bonjour ! Voici votre lien pour remplir et signer votre contrat de location Location YBMTL (environ 3 minutes, sur votre cellulaire) : ' + data.url;
+    messageClient = data.lang === 'en'
+      ? 'Hello! Here is your link to fill out and sign your Location YBMTL rental agreement (about 3 minutes, on your phone): ' + data.url
+      : 'Bonjour ! Voici votre lien pour remplir et signer votre contrat de location Location YBMTL (environ 3 minutes, sur votre cellulaire) : ' + data.url;
+    titrePartage = data.lang === 'en' ? 'Location YBMTL rental agreement' : 'Contrat de location YBMTL';
     $('btnPartager').hidden = !navigator.share;
     form.hidden = true;
     $('lienResultat').hidden = false;
@@ -184,7 +188,7 @@
   }
 
   $('btnPartager').addEventListener('click', async () => {
-    try { await navigator.share({ title: 'Contrat de location YBMTL', text: messageClient }); } catch (_) { /* annulé */ }
+    try { await navigator.share({ title: titrePartage, text: messageClient }); } catch (_) { /* annulé */ }
   });
 
   $('btnCopier').addEventListener('click', async () => {
