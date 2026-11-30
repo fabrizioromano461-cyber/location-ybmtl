@@ -10,7 +10,7 @@ function fmt(s) {
     .replace(/\{\{depot\}\}/g, '<span class="js-depot">______</span>');
 }
 %>
-<div class="c-texte" id="texteContrat" tabindex="0" aria-label="Texte du contrat de location">
+<div class="c-texte" id="texteContrat" tabindex="0" aria-label="<%= locals.en ? 'Rental agreement text' : 'Texte du contrat de location' %>">
   <p class="c-texte-titre"><%= texte.titre %><br><small><%= texte.societe %></small></p>
   <% texte.articles.forEach(function (art) { %>
     <h4 class="c-art"><%= art.titre %></h4>
