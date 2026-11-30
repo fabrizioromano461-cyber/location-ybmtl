@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1d4ed8">
+  <title>Rental agreement — Location YBMTL</title>
+  <link rel="stylesheet" href="/css/styles.css?v=<%= locals.assetV %>">
+  <link rel="stylesheet" href="/css/contrat.css?v=<%= locals.assetV %>">
+  <link rel="stylesheet" href="/css/contrat-client.css?v=<%= locals.assetV %>">
+  <link rel="icon" href="/img/logo.png">
+</head>
+<%# Page du contrat EN ANGLAIS (/contrat/<lien>?lang=en) : même structure et mêmes identifiants que client.ejs (même script).
+    Le client lit la traduction anglaise de courtoisie ; le contrat signé (PDF) est la version FRANÇAISE officielle (article 13). -%>
+<body class="cc-body">
+  <header class="cc-header">
+    <a class="cc-brand" href="/en"><img src="/img/logo-rogne.png" alt="Location YBMTL"></a>
+    <a class="cc-langue" href="?lang=fr" hreflang="fr" lang="fr">Français</a>
+    <a class="cc-aide" href="tel:<%= tel.replace(/[^0-9+]/g, '') %>">Need help?<strong><%= tel %></strong></a>
+  </header>
+
+  <main class="cc-main">
+    <div class="contrat-page" id="contratPage"
+         data-generer="/contrat/generer?lang=en"
+         data-depot="<%= depotTexte %>"
+         data-lignes="<%= JSON.stringify(lignes) %>">
+
+      <noscript><p class="c-erreur">This page needs JavaScript to work. Call us at <%= tel %>.</p></noscript>
+
+      <ol class="cc-progress" id="progress" aria-label="Progress">
+        <li class="actif" data-etape="1"><span>1</span>Your info</li>
+        <li data-etape="2"><span>2</span>Licence</li>
+        <li data-etape="3"><span>3</span>Signature</li>
+      </ol>
+
+      <form id="contratForm" novalidate autocomplete="on">
+        <!-- The private link: it contains the car, the dates and the price (signed, cannot be changed) -->
+        <input type="hidden" name="lien" value="<%= lien %>">
+        <input type="hidden" name="lang" value="en">
+        <!-- Anti-robot trap field: invisible to humans -->
+        <div class="hp-field" aria-hidden="true"><label>Do not fill <input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
+
+        <!-- STEP 1: your rental + your information -->
+        <section id="etape1" class="cc-step">
+          <div class="c-head">
+            <h1>Your rental agreement</h1>
+            <p class="muted">Check your rental, enter your information, add photos of your driver's licence, then read and sign (about 4 minutes). You will receive your copy by email.</p>
+          </div>
+
+          <div class="c-card">
+            <h2><span class="c-num">1</span> Your rental</h2>
+            <dl class="c-resume">
+              <% lignes.forEach(function (l) { %>
+                <dt><%= l[0] %></dt><dd><%= l[1] %></dd>
+              <% }); %>
+            </dl>
+            <p class="muted small cc-note">This information comes from Location YBMTL. A mistake? Call us before signing: <a href="tel:<%= tel.replace(/[^0-9+]/g, '') %>"><%= tel %></a>.</p>
+          </div>
+
+          <div class="c-card">
+            <h2><span class="c-num">2</span> Renter</h2>
+            <p class="muted small cc-note">Used only to prepare your agreement. Nothing is kept on our website: the agreement is sent by email (<a href="/en/privacy" target="_blank" rel="noopener">privacy</a>).</p>
+            <label><span class="c-lab">Full name <em>*</em> <span class="c-opt">(exactly as on your licence)</span></span>
+              <input type="text" name="nom" id="nom" required maxlength="120" autocomplete="name" autocapitalize="words" placeholder="First and last name">
+            </label>
+            <label><span class="c-lab">Address <em>*</em></span>
+              <input type="text" name="adresse" id="adresse" required maxlength="200" autocomplete="street-address" autocapitalize="words" placeholder="No., street, apt., city, postal code">
+            </label>
+            <label><span class="c-lab">Phone <em>*</em></span>
+              <input type="tel" name="telephone" id="telephone" required maxlength="40" autocomplete="tel" inputmode="tel" placeholder="(514) 000-0000">
+            </label>
+            <label><span class="c-lab">Email <em>*</em> <span class="c-opt">(you will receive your copy of the agreement there)</span></span>
+              <input type="email" name="courriel" id="courriel" required maxlength="120" autocomplete="email" inputmode="email" autocapitalize="none" placeholder="you@example.com">
+            </label>
+            <label><span class="c-lab">Date of birth <em>*</em></span>
+              <input type="date" name="naissance" id="naissance" required autocomplete="bday">
+            </label>
+            <p class="c-warn" id="ageHint" hidden></p>
+            <label><span class="c-lab">Driver's licence number <em>*</em></span>
+              <input type="text" name="permis" id="permis" required maxlength="40" autocomplete="off" autocapitalize="characters">
+            </label>
+            <p class="muted small cc-note">The main driver must be at least 25 years old and have held a valid licence for at least 3 years. You will show your licence and a piece of ID at pick-up.</p>
+          </div>
+          <p class="c-erreur" id="erreur1" role="alert" hidden></p>
+          <button type="button" class="btn btn-primary btn-block c-big" id="suivant1">Continue &rarr;</button>
+        </section>
+
+        <!-- STEP 2: photos of the driver's licence (front and back) -->
+        <section id="etape2" class="cc-step" hidden>
+          <div class="c-head">
+            <button type="button" class="c-back" data-retour="1">&larr; Back</button>
+            <h1>Your driver's licence</h1>
+            <p class="muted">Take a photo of the front and the back of your licence.</p>
+          </div>
+
+          <div class="c-card">
+            <h2><span class="c-num">1</span> The name must match</h2>
+            <p class="c-nomcontrat"><span>Name on the agreement</span><strong id="nomContrat"></strong></p>
+            <p class="muted small cc-note">The name on your licence must be <strong>identical</strong> to this one. A typo in the name? <button type="button" class="c-lien" data-retour="1">Fix the name</button></p>
+          </div>
+
+          <div class="c-card">
+            <h2><span class="c-num">2</span> Photos of the licence</h2>
+            <ul class="c-conseils muted small">
+              <li>Lay the licence flat, in good light.</li>
+              <li>Avoid glare and keep your fingers off the text.</li>
+              <li>The whole licence must be visible and readable.</li>
+            </ul>
+            <%- include('../admin/partials/permis-photos', { en: true }) %>
+          </div>
+
+          <div class="c-card">
+            <label class="c-check" id="blocNomOk">
+              <input type="checkbox" id="nomOk">
+              <span>I confirm that this licence is <strong>mine</strong> and that the name on it is <strong>identical</strong> to the name on the agreement.</span>
+            </label>
+            <p class="muted small cc-note">Your photos are sent only to Location YBMTL, by email, to check your licence. They are not kept on our website and do not appear on your copy of the agreement (<a href="/en/privacy" target="_blank" rel="noopener">privacy</a>).</p>
+          </div>
+
+          <p class="c-erreur" id="erreur2" role="alert" hidden></p>
+          <button type="button" class="btn btn-primary btn-block c-big" id="suivant2">Continue &rarr;</button>
+        </section>
+
+        <!-- STEP 3: terms and signature -->
+        <section id="etape3" class="cc-step" hidden>
+          <div class="c-head">
+            <button type="button" class="c-back" data-retour="2">&larr; Back</button>
+            <h1>Terms and signature</h1>
+            <p class="muted">Read the agreement to the end, accept it, then sign.</p>
+          </div>
+
+          <section class="c-card">
+            <h2>Summary</h2>
+            <dl class="c-resume" id="resume"></dl>
+          </section>
+
+          <section class="c-card c-conditions">
+            <h2>Terms of the rental agreement</h2>
+            <p class="c-traduction">This is an English <strong>courtesy translation</strong>. The French version is the official version (article 13): it is the one you sign, and you will receive both by email. <a href="/docs/Contrat-Location-YBMTL-FR.pdf" target="_blank" rel="noopener" lang="fr">Official French version (PDF)</a></p>
+            <p class="muted small">Scroll down and read the 13 articles (including the fee schedule), all the way to the bottom.</p>
+            <%- include('../admin/partials/contrat-texte', { texte: texte, en: true }) %>
+            <div id="finConditions" aria-hidden="true"></div>
+            <a class="c-lien-pdf" href="/docs/Vehicle-Rental-Agreement-YBMTL-EN.pdf" target="_blank" rel="noopener">Open the English translation (PDF)</a>
+          </section>
+
+          <section class="c-card">
+            <label class="c-check c-check-off" id="blocAccepte">
+              <input type="checkbox" id="accepte" disabled>
+              <span>I have read and accept the terms of the rental agreement, including the fee schedule (article 10). I understand that the French version is the official version.</span>
+            </label>
+            <p class="muted small" id="aideAccepte">Scroll the agreement above all the way to the bottom to be able to check this box.</p>
+          </section>
+
+          <section class="c-card">
+            <h2>Your signature</h2>
+            <div class="c-modes" role="group" aria-label="How to sign">
+              <button type="button" class="c-mode actif" data-cible="Loc" data-mode="dessin" aria-pressed="true">Draw with your finger</button>
+              <button type="button" class="c-mode" data-cible="Loc" data-mode="clavier" aria-pressed="false">Type with the keyboard</button>
+            </div>
+            <div class="c-zone" id="zoneDessinLoc">
+              <div class="c-pad" id="boiteLoc"><canvas id="padLoc"></canvas><span class="c-pad-hint">Sign here with your finger</span></div>
+              <button type="button" class="btn btn-sm btn-outline" id="effLoc">Clear</button>
+            </div>
+            <div class="c-zone" id="zoneClavierLoc" hidden>
+              <label><span class="c-lab">Type your name to sign</span>
+                <input type="text" id="texteLoc" maxlength="60" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="First Last">
+              </label>
+              <div class="c-apercu" id="apercuLoc"><span class="c-pad-hint">Your signature will appear here</span><div class="c-apercu-cible"></div></div>
+            </div>
+            <p class="muted small cc-note" id="noteCopie"></p>
+          </section>
+
+          <p class="c-erreur" id="erreur3" role="alert" hidden></p>
+          <button type="button" class="btn btn-primary btn-block c-big" id="btnTerminer">Sign and send my agreement</button>
+        </section>
+      </form>
+
+      <!-- DONE -->
+      <div id="etapeFin" class="c-fin" hidden>
+        <div class="c-ok">&#10003;</div>
+        <h1>Thank you, your agreement is signed!</h1>
+        <p class="muted" id="finRef"></p>
+        <ul class="c-mails" id="finMails"></ul>
+        <a class="btn btn-primary btn-block c-big" id="btnTelecharger" href="#" download>Download my agreement (PDF)</a>
+        <p class="muted small">Location YBMTL has received your agreement. At pick-up, bring your driver's licence and a photo ID. Any questions? <a href="tel:<%= tel.replace(/[^0-9+]/g, '') %>"><%= tel %></a></p>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/photos-permis.js?v=<%= locals.assetV %>" defer></script>
+  <script src="/js/contrat-client.js?v=<%= locals.assetV %>" defer></script>
+</body>
+</html>
