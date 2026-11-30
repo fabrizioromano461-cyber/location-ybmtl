@@ -107,7 +107,7 @@
       dd.textContent = v;
       dl.append(dt, dd);
     });
-    // Le dépôt remplace le blanc de l'article 2.1 dans le texte du contrat.
+    // Le dépôt remplace le blanc de l'article 3 dans le texte du contrat.
     document.querySelectorAll('.js-depot').forEach((e) => { e.textContent = page.dataset.depot || ''; });
     $('noteCopie').textContent = courriel
       ? 'Une copie du contrat sera envoyée à ' + courriel + ' et à Location YBMTL.'

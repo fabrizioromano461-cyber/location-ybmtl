@@ -209,7 +209,7 @@
       dd.textContent = v;
       dl.append(dt, dd);
     });
-    // Le dépôt saisi remplace le blanc de l'article 2.1 dans le texte du contrat affiché plus bas.
+    // Le dépôt saisi remplace le blanc de l'article 3 dans le texte du contrat affiché plus bas.
     const depot = num(form.depot.value);
     const texteDepot = depot == null
       ? '______'
