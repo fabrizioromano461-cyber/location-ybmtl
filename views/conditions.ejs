@@ -10,11 +10,11 @@
 
     <div class="contract-section">
       <h2>Contrat de location</h2>
-      <p>Consultez et téléchargez notre contrat de location complet. Il est disponible en <strong>trois langues</strong>.</p>
+      <p>Consultez et téléchargez notre contrat de location : <strong>3 pages, 13 articles</strong>, tableau des frais compris. Il est disponible en <strong>trois langues</strong>.</p>
       <div class="doc-grid">
-        <a class="doc-card" href="/docs/Contrat-Location-YBMTL-FR-avec-Annexe-A.pdf" download>
+        <a class="doc-card" href="/docs/Contrat-Location-YBMTL-FR.pdf" download>
           <span class="doc-flag">🇫🇷</span>
-          <span class="doc-text"><strong>Français</strong><small>Version officielle · contrat + Annexe A · PDF</small></span>
+          <span class="doc-text"><strong>Français</strong><small>Version officielle · PDF</small></span>
           <span class="doc-dl">Télécharger&nbsp;→</span>
         </a>
         <a class="doc-card" href="/docs/Vehicle-Rental-Agreement-YBMTL-EN.pdf" download>
@@ -28,38 +28,28 @@
           <span class="doc-dl">Descargar&nbsp;→</span>
         </a>
       </div>
-      <p class="muted small">Contrat (4 pages) + Annexe A (3 pages) · PDF · La version française est la version officielle ; l'anglais et l'espagnol sont des traductions de courtoisie, annexe comprise.</p>
+      <p class="muted small">3 pages · PDF · La version française est la version officielle ; l'anglais et l'espagnol sont des traductions de courtoisie.</p>
     </div>
 
+<%
+  // Tableau des frais : le même que l'article 10 du contrat (lib/contrat-texte.js).
+  const art10 = contrat.articles.find(function (a) { return a.blocs.some(function (b) { return b.table; }); });
+  // « 150 $ » reste sur une seule ligne (espace insécable entre le montant et le symbole).
+  function nb(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/(\d) ([$%])/g, '$1&nbsp;$2'); }
+  const noteFrais = art10.blocs.filter(function (b) { return b.p; }).map(function (b) { return b.p.replace(/\*\*/g, ''); }).join(' ');
+%>
     <div class="contract-section" id="frais">
-      <h2>Annexe A : tableau des frais et conditions complémentaires</h2>
-      <p>Tous les montants possibles sont écrits à l'avance. L'Annexe A fait partie intégrante du contrat : annulation, remboursement du dépôt, accident ou panne, usage du véhicule, conducteur additionnel, etc.</p>
+      <h2>Tableau des frais (article 10 du contrat)</h2>
+      <p>Tous les montants possibles sont écrits à l'avance dans le contrat : retard, nettoyage, carburant, clé perdue, péages, annulation tardive, etc.</p>
       <div class="table-scroll">
         <table class="frais-table">
-          <thead><tr><% annexe.tableFrais.entetes.forEach(function (h) { %><th scope="col"><%= h %></th><% }); %></tr></thead>
+          <thead><tr><% contrat.tableFrais.entetes.forEach(function (h) { %><th scope="col"><%= h %></th><% }); %></tr></thead>
           <tbody>
-            <% annexe.tableFrais.lignes.forEach(function (l) { %><tr><% l.forEach(function (c) { %><td><%= c %></td><% }); %></tr><% }); %>
+            <% contrat.tableFrais.lignes.forEach(function (l) { %><tr><% l.forEach(function (c) { %><td><%- nb(c) %></td><% }); %></tr><% }); %>
           </tbody>
         </table>
       </div>
-      <p class="muted small">Ces frais peuvent être prélevés sur le dépôt de garantie. Taxes en sus lorsqu'elles s'appliquent.</p>
-      <div class="doc-grid">
-        <a class="doc-card" href="/docs/Annexe-A-Conditions-Complementaires-YBMTL-FR.pdf" download>
-          <span class="doc-flag">📄</span>
-          <span class="doc-text"><strong>Annexe A</strong><small>Conditions complémentaires et frais · PDF</small></span>
-          <span class="doc-dl">Télécharger&nbsp;→</span>
-        </a>
-        <a class="doc-card" href="/docs/Annex-A-Additional-Terms-YBMTL-EN.pdf" download>
-          <span class="doc-flag">🇬🇧</span>
-          <span class="doc-text"><strong>Annex A</strong><small>Courtesy translation · PDF</small></span>
-          <span class="doc-dl">Download&nbsp;→</span>
-        </a>
-        <a class="doc-card" href="/docs/Anexo-A-Condiciones-Complementarias-YBMTL-ES.pdf" download>
-          <span class="doc-flag">🇪🇸</span>
-          <span class="doc-text"><strong>Anexo A</strong><small>Traducción de cortesía · PDF</small></span>
-          <span class="doc-dl">Descargar&nbsp;→</span>
-        </a>
-      </div>
+      <p class="muted small"><%- nb(noteFrais) %></p>
     </div>
 
     <div class="contract-section">
