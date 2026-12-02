@@ -1,36 +1,69 @@
 <%- include('partials/header', { title: 'Location YBMTL - Car rental in Montréal' }) %>
 
-<section class="hero">
+<section class="hero<%= locals.noel ? ' hero-avec-affiche' : '' %>">
   <div class="container">
-    <% if (locals.winter) { %><p class="hiver-pill">❄️ Drive through winter with confidence</p><% } %>
-    <h1 class="hero-title">Rent your next car in Montréal</h1>
-    <p class="hero-subtitle">Browse our inventory, rates and availability. One request, and we take care of the rest.</p>
+    <div class="hero-copy">
+      <% if (locals.winter) { %><p class="hiver-pill">❄️ Drive through winter with confidence</p><% } %>
+      <h1 class="hero-title">Rent your next car in Montréal</h1>
+      <p class="hero-subtitle">Browse our inventory, rates and availability. One request, and we take care of the rest.</p>
 
-    <div class="trust-badges">
-      <span class="trust-badge">⭐ 5.0 on Google</span>
-      <span class="trust-badge">💵 Interac or cash</span>
-      <span class="trust-badge">🔒 Insurance included</span>
+      <div class="trust-badges">
+        <span class="trust-badge">⭐ 5.0 on Google</span>
+        <span class="trust-badge">💵 Interac or cash</span>
+        <span class="trust-badge">🔒 Insurance included</span>
+      </div>
+
+      <%- include('partials/tax-notice') %>
+
+      <form class="search-bar" method="get" action="/en#vehicles">
+        <div class="search-field">
+          <label for="depart">Departure date</label>
+          <input type="date" id="depart" name="depart" min="<%= minDepart %>" value="<%= search.start %>">
+        </div>
+        <div class="search-field">
+          <label for="retour">Return date</label>
+          <input type="date" id="retour" name="retour" min="<%= minDepart %>" value="<%= search.end %>">
+        </div>
+        <button type="submit" class="btn btn-primary search-btn">Search</button>
+      </form>
+      <% if (search.hasSearch) { %>
+        <p class="search-info">
+          Vehicles available from <strong><%= en.date(search.start) %></strong>
+          to <strong><%= en.date(search.end) %></strong>.
+          <a href="/en#vehicles">Clear filter</a>
+        </p>
+      <% } %>
+  
     </div>
-
-    <%- include('partials/tax-notice') %>
-
-    <form class="search-bar" method="get" action="/en#vehicles">
-      <div class="search-field">
-        <label for="depart">Departure date</label>
-        <input type="date" id="depart" name="depart" min="<%= minDepart %>" value="<%= search.start %>">
-      </div>
-      <div class="search-field">
-        <label for="retour">Return date</label>
-        <input type="date" id="retour" name="retour" min="<%= minDepart %>" value="<%= search.end %>">
-      </div>
-      <button type="submit" class="btn btn-primary search-btn">Search</button>
-    </form>
-    <% if (search.hasSearch) { %>
-      <p class="search-info">
-        Vehicles available from <strong><%= en.date(search.start) %></strong>
-        to <strong><%= en.date(search.end) %></strong>.
-        <a href="/en#vehicles">Clear filter</a>
-      </p>
+    <% if (locals.noel) { %>
+    <%# Tête d'affiche de Noël (retirée automatiquement avec le décor, le 2 janvier) : l'Audi S5, photo retouchée. Styles : public/css/noel.css %>
+    <a class="hero-star" href="/en/vehicle/1" aria-label="Featured: Audi S5 Coupé, see the details">
+      <img src="/img/noel/audi-s5-noel.jpg" srcset="/img/noel/audi-s5-noel-560.webp 560w, /img/noel/audi-s5-noel-1080.webp 1080w" sizes="(max-width: 899px) 100vw, 400px"
+           width="1080" height="1440" alt="Gray Audi S5 Coupé with blue headlights, in the Christmas snow" fetchpriority="high" decoding="async">
+      <svg class="hero-star-lumieres" viewBox="0 0 400 56" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="lumR"><stop offset="0" stop-color="#ff4d4d" stop-opacity=".75"/><stop offset="1" stop-color="#ff4d4d" stop-opacity="0"/></radialGradient>
+          <radialGradient id="lumO"><stop offset="0" stop-color="#ffd24a" stop-opacity=".8"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient>
+          <radialGradient id="lumV"><stop offset="0" stop-color="#4fe08f" stop-opacity=".7"/><stop offset="1" stop-color="#4fe08f" stop-opacity="0"/></radialGradient>
+          <radialGradient id="lumB"><stop offset="0" stop-color="#7cc0ff" stop-opacity=".75"/><stop offset="1" stop-color="#7cc0ff" stop-opacity="0"/></radialGradient>
+          <radialGradient id="lumW"><stop offset="0" stop-color="#fff2cf" stop-opacity=".85"/><stop offset="1" stop-color="#fff2cf" stop-opacity="0"/></radialGradient>
+        </defs>
+        <path d="M0 6Q67 44 133 12Q200 44 267 12Q333 44 400 6" fill="none" stroke="#1d2b44" stroke-width="1.6" stroke-linecap="round"/>
+        <g class="lum"><circle cx="33" cy="21" r="11" fill="url(#lumR)"/><ellipse cx="33" cy="23" rx="3.4" ry="4.6" fill="#ff4d4d"/></g>
+        <g class="lum"><circle cx="67" cy="27" r="11" fill="url(#lumO)"/><ellipse cx="67" cy="29" rx="3.4" ry="4.6" fill="#ffd24a"/></g>
+        <g class="lum"><circle cx="100" cy="24" r="11" fill="url(#lumV)"/><ellipse cx="100" cy="26" rx="3.4" ry="4.6" fill="#4fe08f"/></g>
+        <g class="lum"><circle cx="133" cy="12" r="11" fill="url(#lumB)"/><ellipse cx="133" cy="14" rx="3.4" ry="4.6" fill="#7cc0ff"/></g>
+        <g class="lum"><circle cx="167" cy="24" r="11" fill="url(#lumR)"/><ellipse cx="167" cy="26" rx="3.4" ry="4.6" fill="#ff4d4d"/></g>
+        <g class="lum"><circle cx="200" cy="28" r="11" fill="url(#lumW)"/><ellipse cx="200" cy="30" rx="3.4" ry="4.6" fill="#fff2cf"/></g>
+        <g class="lum"><circle cx="233" cy="24" r="11" fill="url(#lumO)"/><ellipse cx="233" cy="26" rx="3.4" ry="4.6" fill="#ffd24a"/></g>
+        <g class="lum"><circle cx="267" cy="12" r="11" fill="url(#lumV)"/><ellipse cx="267" cy="14" rx="3.4" ry="4.6" fill="#4fe08f"/></g>
+        <g class="lum"><circle cx="300" cy="24" r="11" fill="url(#lumB)"/><ellipse cx="300" cy="26" rx="3.4" ry="4.6" fill="#7cc0ff"/></g>
+        <g class="lum"><circle cx="333" cy="27" r="11" fill="url(#lumR)"/><ellipse cx="333" cy="29" rx="3.4" ry="4.6" fill="#ff4d4d"/></g>
+        <g class="lum"><circle cx="367" cy="21" r="11" fill="url(#lumO)"/><ellipse cx="367" cy="23" rx="3.4" ry="4.6" fill="#ffd24a"/></g>
+      </svg>
+      <span class="hero-star-pill">★ Featured</span>
+      <span class="hero-star-legende"><strong>Audi S5 Coupé</strong><small>See the details →</small></span>
+    </a>
     <% } %>
   </div>
 </section>
