@@ -15,68 +15,60 @@ body.noel .hero::after {
 }
 
 /* ============================================================
-   TÊTE D'AFFICHE de Noël : l'Audi S5 (photo retouchée) à côté du titre de l'accueil.
+   TÊTE D'AFFICHE de Noël : l'Audi S5 (photo retouchée) en haut de l'accueil.
    Même période que le décor (le HTML est dans index.ejs / en/index.ejs, sous « locals.noel »).
-   Téléphone : bandeau large au-dessus du titre ; ordinateur : grande carte à droite.
+   Sur TOUS les appareils la photo est montrée EN ENTIER (cadre au même format que la photo, 3:4, aucun recadrage) :
+   guirlande AU-DESSUS du cadre, neige sur le bord, nom et lien SOUS la photo (rien ne la cache).
+   Téléphone / tablette : au-dessus du titre ; ordinateur : à droite du titre.
    ============================================================ */
-body.noel .hero-avec-affiche > .container { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 20px; align-items: center; }
+body.noel .hero-avec-affiche > .container { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 22px; align-items: center; }
 body.noel .hero-avec-affiche .hero-star { order: -1; }
 
 .hero-star {
-  position: relative; display: block; width: 100%; max-width: 560px; margin: 8px auto 0;
-  aspect-ratio: 4 / 3; border-radius: 20px; color: #fff; text-decoration: none; text-align: left;
-  box-shadow: 0 18px 44px rgba(15, 42, 85, .32), 0 0 0 4px #fff, 0 0 0 5px #c7dcf4;
+  position: relative; display: flex; flex-direction: column; width: 100%; margin: 40px auto 0;
+  max-width: 330px;                                              /* téléphone */
+  max-width: clamp(250px, calc((100svh - 270px) * .75), 330px);  /* petit téléphone : la photo reste visible sans défiler */
+  padding: 8px 8px 0; background: #fff; border-radius: 22px; color: #10234d; text-decoration: none; text-align: left;
+  box-shadow: 0 18px 44px rgba(15, 42, 85, .28), 0 0 0 1px #c7dcf4;
   transition: transform .25s ease, box-shadow .25s ease;
 }
-.hero-star:hover, .hero-star:focus-visible { transform: translateY(-3px); box-shadow: 0 26px 56px rgba(15, 42, 85, .4), 0 0 0 4px #fff, 0 0 0 5px #c7dcf4; text-decoration: none; }
-.hero-star img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; border-radius: 20px; display: block; }
+.hero-star:hover, .hero-star:focus-visible { transform: translateY(-3px); box-shadow: 0 26px 56px rgba(15, 42, 85, .36), 0 0 0 1px #c7dcf4; text-decoration: none; }
+.hero-star img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 15px; background: #2b3447; }
 
-/* Neige posée sur le haut de la carte (même forme que le bord enneigé du pied de page) */
+/* Neige posée sur le bord du cadre (même forme que le bord enneigé du pied de page) */
 .hero-star::before {
-  content: ""; position: absolute; left: -5px; right: -5px; top: -14px; height: 20px; z-index: 3; pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='20' viewBox='0 0 120 20'%3E%3Cpath d='M0 20C8 6 22 3 34 9 42 13 50 17 58 12 70 4 86 4 96 11 104 16 112 18 120 20Z' fill='%23f6faff' stroke='%23c9ddf3' stroke-width='1'/%3E%3C/svg%3E") repeat-x left bottom / 120px 20px;
+  content: ""; position: absolute; left: -3px; right: -3px; top: -12px; height: 20px; z-index: 3; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='20' viewBox='0 0 120 20'%3E%3Cpath d='M0 20C8 6 22 3 34 9 42 13 50 17 58 12 70 4 86 4 96 11 104 16 112 18 120 20Z' fill='%23ffffff' stroke='%23c9ddf3' stroke-width='1'/%3E%3C/svg%3E") repeat-x left bottom / 120px 20px;
 }
 
-/* Guirlande lumineuse */
-.hero-star-lumieres { position: absolute; left: 0; top: 2px; width: 100%; height: auto; z-index: 4; pointer-events: none; overflow: visible; }
+/* Guirlande lumineuse, au-dessus du cadre */
+.hero-star-lumieres { position: absolute; left: 0; bottom: 100%; margin-bottom: -3.2%; width: 100%; height: auto; z-index: 4; pointer-events: none; overflow: visible; }
 .hero-star-lumieres .lum { animation: etincelle 2.6s ease-in-out infinite; }
 .hero-star-lumieres .lum:nth-of-type(3n + 2) { animation-delay: -.9s; }
 .hero-star-lumieres .lum:nth-of-type(3n) { animation-delay: -1.7s; }
 @keyframes etincelle { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
 @media (prefers-reduced-motion: reduce) { .hero-star-lumieres .lum { animation: none; } .hero-star { transition: none; } }
 
-/* Pastille « À l'affiche » */
+/* Pastille « À l'affiche » : à cheval sur le coin en haut à droite du cadre */
 .hero-star-pill {
-  position: absolute; right: 12px; top: 34px; z-index: 4; padding: .3rem .75rem; border-radius: 999px;
-  background: linear-gradient(135deg, #ffe49a, #f5b942); color: #3b2a00; font-weight: 800; font-size: .78rem; letter-spacing: .04em;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, .28);
+  position: absolute; right: -6px; top: -8px; z-index: 5; padding: .3rem .75rem; border-radius: 999px;
+  background: linear-gradient(135deg, #ffe49a, #f5b942); color: #3b2a00; font-weight: 800; font-size: .76rem; letter-spacing: .04em; white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .25);
 }
-/* Légende en bas de la carte */
-.hero-star-legende {
-  position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; display: flex; align-items: baseline; justify-content: space-between; gap: .6rem;
-  padding: 1.7rem 1rem .7rem; border-radius: 0 0 20px 20px;
-  background: linear-gradient(180deg, rgba(8, 20, 45, 0) 0%, rgba(8, 20, 45, .74) 100%);
-}
-.hero-star-legende strong { font-size: 1.02rem; text-shadow: 0 1px 6px rgba(0, 0, 0, .5); }
-.hero-star-legende small { font-size: .85rem; font-weight: 600; opacity: .95; white-space: nowrap; }
+/* Nom de la voiture et lien, sous la photo */
+.hero-star-legende { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .2rem .6rem; padding: .65rem .45rem .75rem; }
+.hero-star-legende strong { font-size: 1rem; }
+.hero-star-legende small { font-size: .85rem; font-weight: 700; color: var(--primary, #1d4ed8); white-space: nowrap; }
 
+@media (min-width: 641px) and (max-width: 899px) {
+  .hero-star { max-width: 400px; max-width: clamp(300px, calc((100svh - 260px) * .75), 400px); }
+}
 @media (min-width: 900px) {
-  body.noel .hero-avec-affiche > .container { grid-template-columns: minmax(0, 1fr) 380px; column-gap: 48px; row-gap: 0; }
-  body.noel .hero-avec-affiche .hero-star { order: 0; max-width: none; margin: 14px 0 0; aspect-ratio: 4 / 5; border-radius: 22px; }
-  body.noel .hero-avec-affiche .hero-star img { object-position: 50% 52%; border-radius: 22px; }
-  body.noel .hero-avec-affiche .hero-star-legende { border-radius: 0 0 22px 22px; }
-  body.noel .hero-avec-affiche .hero-star-pill { right: 16px; top: 38px; font-size: .82rem; }
+  body.noel .hero-avec-affiche > .container { grid-template-columns: minmax(0, 1fr) 350px; column-gap: 52px; row-gap: 0; }
+  body.noel .hero-avec-affiche .hero-star { order: 0; max-width: none; margin: 40px 0 0; }
   body.noel .hero-avec-affiche .hero-copy { text-align: left; }
   body.noel .hero-avec-affiche .hero-subtitle { margin-left: 0; margin-right: 0; }
   body.noel .hero-avec-affiche .trust-badges { justify-content: flex-start; }
   body.noel .hero-avec-affiche .tax-notice { margin-left: 0; margin-right: 0; }
   body.noel .hero-avec-affiche .search-bar { margin-left: 0; margin-right: 0; justify-content: flex-start; }
-}
-@media (max-width: 640px) {
-  .hero-star { aspect-ratio: 5 / 4; border-radius: 16px; }
-  .hero-star img { border-radius: 16px; }
-  .hero-star-legende { border-radius: 0 0 16px 16px; padding-top: 1.3rem; }
-  .hero-star-legende strong { font-size: .95rem; }
-  .hero-star-legende small { font-size: .78rem; }
-  .hero-star-pill { right: 10px; top: 30px; font-size: .72rem; padding: .25rem .6rem; }
 }
