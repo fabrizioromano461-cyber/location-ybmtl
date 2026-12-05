@@ -6,7 +6,7 @@
     <% if (v.coming_soon) { %>
       <span class="badge badge-soon">🕒 Coming soon</span>
     <% } else if (v.rentedToday) { %>
-      <span class="badge badge-rented">Currently rented</span>
+      <span class="badge badge-rented"><%= v.texteLoue || 'Currently rented' %></span>
     <% } else { %>
       <span class="badge badge-available">Available</span>
     <% } %>
