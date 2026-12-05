@@ -62,7 +62,7 @@
         <g class="lum"><circle cx="367" cy="21" r="11" fill="url(#lumO)"/><ellipse cx="367" cy="23" rx="3.4" ry="4.6" fill="#ffd24a"/></g>
       </svg>
       <span class="hero-star-pill">★ À l'affiche</span>
-      <span class="hero-star-legende"><strong>Audi S5 Coupé</strong><small>Voir la fiche →</small></span>
+      <span class="hero-star-legende"><strong>Audi S5 Coupé</strong><small>Voir la fiche →</small><% if (locals.affiche && affiche.rentedToday) { %><em class="hero-star-statut"><%= affiche.texteLoue %></em><% } %></span>
     </a>
     <% } %>
   </div>
@@ -134,6 +134,7 @@ const promoLien = promoVeh ? '/vehicule/' + promoVeh.id : '/#vehicules';
         <div class="featured-photo">
           <img src="<%= v.photo ? '/uploads/' + v.photo : '/img/placeholder-car.svg' %>" <% if (v.photo && photoSrcset(v.photo)) { %>srcset="<%= photoSrcset(v.photo) %>" sizes="(max-width: 800px) 100vw, 42vw"<% } %> alt="<%= v.make %> <%= v.model %>" loading="lazy" decoding="async">
           <span class="featured-flag"><%= v.coming_soon ? '🕒 Bientôt disponible' : '✨ Nouvel arrivé' %></span>
+          <% if (!v.coming_soon && v.rentedToday) { %><span class="featured-statut"><%= v.texteLoue || 'Loué actuellement' %></span><% } %>
         </div>
         <div class="featured-info">
           <span class="featured-eyebrow"><%= v.coming_soon ? 'Prochainement dans notre inventaire' : 'Nouvelle arrivée dans notre inventaire' %></span>

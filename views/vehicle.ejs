@@ -54,7 +54,7 @@
           <% if (vehicle.coming_soon) { %>
             <span class="badge badge-soon">🕒 Bientôt disponible</span>
           <% } else if (rentedToday) { %>
-            <span class="badge badge-rented">Loué actuellement</span>
+            <span class="badge badge-rented"><%= locals.texteLoue || 'Loué actuellement' %></span>
           <% } else { %>
             <span class="badge badge-available">Disponible</span>
           <% } %>
