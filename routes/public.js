@@ -91,6 +91,7 @@ const accueil = (lang) => (req, res) => {
       ...v,
       photo: photo ? photo.filename : null,
       rentedToday: availability.isRentedToday(v.id),
+      texteLoue: availability.texteLoue(v, lang),
       availableForRange: hasSearch
         ? !v.coming_soon && availability.isAvailableForRange(v.id, start, end)
         : true,
@@ -142,6 +143,7 @@ const accueil = (lang) => (req, res) => {
   res.render(lang === 'en' ? 'en/index' : 'index', {
     vehicles: list,
     featured,
+    affiche: vehicles.find((v) => v.make === 'Audi' && v.model === 'S5 Coupé'), // photo de Noël « À l'affiche »
     totalCount: vehicles.length,
     search: { start, end, hasSearch },
     filtre: { marque, prixMax, hasFilter },
@@ -254,6 +256,7 @@ const ficheVehicule = (lang) => (req, res) => {
     seo: seoVehicule(vehicle, photos, lang),
     confirmationClient: require('../config').mail.confirmationClient,
     rentedToday: availability.isRentedToday(vehicle.id),
+    texteLoue: availability.texteLoue(vehicle, lang),
     sent: req.query.envoye === '1',
     error: req.query.erreur === '1',
     dateError: req.query.erreur === 'date',
@@ -384,7 +387,7 @@ function forwardToCrm(payload) {
 router.get('/sitemap.xml', (req, res) => {
   const BASE = 'https://locationybmtl.ca';
   const vehicles = db.prepare('SELECT id FROM vehicles WHERE is_published = 1').all();
-  const today = new Date().toISOString().split('T')[0];
+  const today = require('../lib/format').todayMontreal();
 
   // Chaque page existe en francais et en anglais : on declare les deux, avec les liens « hreflang ».
   const paire = (fr, en, freq, prio, lastmod) => {
