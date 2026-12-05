@@ -59,6 +59,8 @@ body.noel .hero-avec-affiche .hero-star { order: -1; }
 .hero-star-legende { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .2rem .6rem; padding: .65rem .45rem .75rem; }
 .hero-star-legende strong { font-size: 1rem; }
 .hero-star-legende small { font-size: .85rem; font-weight: 700; color: var(--primary, #1d4ed8); white-space: nowrap; }
+.hero-star-statut { flex-basis: 100%; justify-self: start; font-style: normal; font-size: .8rem; font-weight: 700; color: #5b6472; }
+.hero-star-statut::before { content: ""; display: inline-block; width: .55rem; height: .55rem; margin-right: .4rem; border-radius: 50%; background: #8a94a6; vertical-align: .02rem; }
 
 @media (min-width: 641px) and (max-width: 899px) {
   .hero-star { max-width: 400px; max-width: clamp(300px, calc((100svh - 260px) * .75), 400px); }
