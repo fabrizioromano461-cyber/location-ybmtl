@@ -2,7 +2,7 @@
 // Lance le serveur web, branche les pages publiques et le panneau admin.
 const express = require('express');
 const session = require('express-session');
-const SQLiteStore = require('connect-sqlite3')(session);
+const SQLiteStore = require('./lib/session-store')(session); // sessions admin (better-sqlite3)
 const path = require('path');
 const config = require('./config');
 const db = require('./db');
