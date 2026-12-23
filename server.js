@@ -9,7 +9,7 @@ const db = require('./db');
 const { runSeed } = require('./seed');
 const { money, frDate, minDepartDate } = require('./lib/format');
 const { moneyCents } = require('./lib/pricing');
-const { hiverActif, noelActif } = require('./lib/saison');
+const { hiverActif, noelActif, fermetureActive } = require('./lib/saison');
 const { photoUrl, photoSrcset } = require('./lib/images');
 
 // Change a chaque demarrage (donc a chaque deploiement) : sert a renouveler les fichiers CSS/JS en cache.
@@ -78,6 +78,7 @@ app.use((req, res, next) => {
   res.locals.path = req.path;
   res.locals.winter = hiverActif(); // theme hiver : 1er nov. au 31 mars (voir lib/saison.js)
   res.locals.noel = noelActif();   // decor de Noel : 1er nov. au 1er janvier (retire le 2 janvier)
+  res.locals.fermeture = fermetureActive(); // bandeau « fermes du 24 decembre au 2 janvier » : 22 dec. 2026 au 2 janv. 2027 inclus (voir lib/saison.js)
   res.locals.photoUrl = photoUrl;       // photos legeres (WebP) avec repli sur l'original
   res.locals.photoSrcset = photoSrcset;
   res.locals.assetV = BOOT_ID;          // version des fichiers CSS/JS
